@@ -1,12 +1,14 @@
 package com.trial;
 
 import com.trial.node.Node;
+import com.trial.plane.Plane;
 import com.trial.plane.beans.Square;
 import com.trial.plane.beans.Triangle;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigInteger;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -46,11 +48,13 @@ public class AppTest {
                 .addY(320)
                 .build();
 
+        List<Plane> planes = Arrays.asList(square1, square2, square3, triangle1, triangle2);
 
         // Calculer l'aire pour les carrés et les triangles
         // et afficher le résultat pour chaque instance (System.out.println(**))
 
-        
+        planes.forEach(p -> System.out.printf(p.getType()+ " area: " + p.areaCalc() + "%n"));
+
         // Ici je voudrais filtrer les éléments qui ont une aire > 250
         // Puis récupérer le nombre d'élément avec une aire > 250
 
