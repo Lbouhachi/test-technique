@@ -56,6 +56,15 @@ public class AppTest {
         planes.forEach(p -> System.out.printf(p.getType()+ " area: " + p.areaCalc() + "%n"));
 
         // Ici je voudrais filtrer les éléments qui ont une aire > 250
+        List<Plane> filterPlanes = planes.stream()
+                                        .filter(p -> p.areaCalc() > 250)
+                                        .toList();
+
+        // Afficher le type des éléments filtrés
+        System.out.println();
+        System.out.println("Planes with area > 250:");
+        filterPlanes.forEach(p -> System.out.printf("%s with area: %d%n", p.getType(), p.areaCalc()));
+
         // Puis récupérer le nombre d'élément avec une aire > 250
 
         Assertions.assertEquals(3, 3);
